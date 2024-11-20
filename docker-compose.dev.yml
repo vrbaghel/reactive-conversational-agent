@@ -1,0 +1,15 @@
+services:
+  llm-client:
+      image: llm-client:latest
+      container_name: llm-client
+      ports:
+        - "8080:8080"  # Map the internal container port 8080 to EC2 host port 8080
+      restart: always  # Automatically restart container if it fails
+      volumes:
+        - ./conversations:/conversations
+      networks:
+        - llm-client-network
+
+networks:
+  llm-client-network:
+    driver: bridge

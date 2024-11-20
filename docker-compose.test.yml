@@ -1,0 +1,25 @@
+services:
+  grpc-server:
+    image: grpc-server:latest
+    container_name: grpc-server
+    ports:
+      - "8081:8081"  # Map the internal container port 8081 to EC2 host port 8081
+    restart: always  # Automatically restart container if it fails
+    networks:
+      - grpc-network
+  llm-client:
+      image: llm-client:latest
+      container_name: llm-client
+      depends_on:
+        - grpc-server
+      ports:
+        - "8080:8080"  # Map the internal container port 8080 to EC2 host port 8080
+      restart: always  # Automatically restart container if it fails
+      volumes:
+        - ./conversations:/conversations
+      networks:
+        - grpc-network
+
+networks:
+  grpc-network:
+    driver: bridge
