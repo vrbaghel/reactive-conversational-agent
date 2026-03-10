@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.agent.service;
+
+// Define the LLMService
+service LLMService {
+  rpc GenerateText (TextGenerationRequest) returns (TextGenerationResponse);
+}
+
+// Message for text generation request
+message TextGenerationRequest {
+  string prompt = 1;  // The prompt for text generation
+}
+
+// Message for text generation response
+message TextGenerationResponse {
+  string generation = 1;  // The generated text
+}
